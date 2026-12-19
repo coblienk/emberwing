@@ -12,7 +12,7 @@ function drawSky(ctx, W, H, t) {
   const g = ctx.createLinearGradient(0, 0, 0, H * 0.66);
   g.addColorStop(0, "#3b2a8f"); g.addColorStop(0.45, "#b83a8c"); g.addColorStop(0.8, "#ff7b3d"); g.addColorStop(1, "#ffd166");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * 0.66);
-  ctx.fillStyle = "#fff3b0"; ctx.beginPath(); ctx.arc(W * 0.72, H * 0.34, 64, 0, 7); ctx.fill();
+  ctx.fillStyle = "#fff3b0"; ctx.beginPath(); ctx.arc(W * 0.72, H * 0.34, 58, 0, 7); ctx.fill();
   ctx.fillStyle = "#ffe9a8"; ctx.beginPath(); ctx.arc(W * 0.72, H * 0.34, 86, 0, 7); ctx.globalAlpha = 0.35; ctx.fill(); ctx.globalAlpha = 1;
   for (let i = 0; i < 26; i++) {
     const cx = ((i * 173 + t * (4 + i % 5)) % (W + 260)) - 130, cy = 40 + (i * 47) % 230;
