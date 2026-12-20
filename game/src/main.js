@@ -8,6 +8,20 @@ const keys = {};
 addEventListener("keydown", e => { keys[e.key.toLowerCase()] = true; if (e.key === " ") e.preventDefault(); });
 addEventListener("keyup", e => keys[e.key.toLowerCase()] = false);
 
+// Touch steering for phones: hold left/right side to turn, upper/lower half to climb/descend, centre to boost.
+const stageEl = document.getElementById("stage");
+function touchKeys(e) {
+  const r = stageEl.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  keys["arrowleft"] = x < 0.38; keys["arrowright"] = x > 0.62;
+  keys[" "] = x >= 0.38 && x <= 0.62;
+  keys["arrowup"] = y < 0.4; keys["arrowdown"] = y > 0.72;
+}
+stageEl.addEventListener("pointerdown", e => { if (e.pointerType === "touch") { touchKeys(e); e.preventDefault(); } });
+stageEl.addEventListener("pointermove", e => { if (e.pointerType === "touch" && e.buttons) touchKeys(e); });
+for (const ev of ["pointerup", "pointercancel"])
+  stageEl.addEventListener(ev, () => { keys["arrowleft"] = keys["arrowright"] = keys["arrowup"] = keys["arrowdown"] = keys[" "] = false; });
+
 function step(dt) {
   state.t += dt;
   if (!state.flying) return;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>EMBERWING — Lantern Courier Flight</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMBERWING — Lantern Courier Flight</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:Verdana,Geneva,sans-serif}
 body{background:#2a1450;color:#fff;overflow:hidden}
@@ -19,6 +19,7 @@ canvas{width:100%;height:100%;display:block}
 #banner{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#ff7b00;color:#fff;font-weight:900;font-size:24px;padding:8px 26px;border-radius:999px;border:3px solid #fff;box-shadow:0 6px 20px #0008;white-space:nowrap}
 #score{position:absolute;top:70px;right:18px;font-size:52px;font-weight:900;color:#fff;text-shadow:3px 3px #7a2d00}
 #foot{position:absolute;bottom:0;left:0;right:0;background:#24104add;color:#ffe3a3;font-weight:700;font-size:15px;text-align:center;padding:8px}
+#touchHint{display:none}
 button{background:#ffb340;border:0;border-radius:10px;padding:9px;width:100%;font-weight:900;cursor:pointer;margin-bottom:8px;color:#3a1c00}
 .mission{font-size:12.5px;padding:3px 0}.done{color:#8dff9a}.now{color:#ffd166;font-weight:900}
 #codex{position:absolute;inset:36px;background:#fff7e6;color:#3a1c00;border-radius:18px;padding:22px;display:none;overflow:auto}
@@ -26,6 +27,30 @@ button{background:#ffb340;border:0;border-radius:10px;padding:9px;width:100%;fon
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
 .cell{border-radius:12px;padding:12px;text-align:center;font-weight:900;color:#fff;min-height:86px}
 .cell small{display:block;font-weight:400;margin-top:5px}
+@media (max-width:760px){
+#wrap{display:flex;flex-direction:column;height:100dvh}
+.panel{border-right:0;border-bottom:3px solid #ffb340;padding:8px 10px;order:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+h1,.sub{grid-column:1/-1}
+.panel.r{border-left:0;border-bottom:0;border-top:3px solid #ffb340;order:3;padding:8px 10px;display:block}
+#stage{order:2;flex:1;min-height:0}
+h1{font-size:22px}
+.sub{font-size:11px;margin:2px 0 0}
+.panel .card{margin:0;padding:7px}
+.panel .card:nth-of-type(4){display:none}
+.panel.r .card{display:none;width:100%;margin:0}
+.panel.r .card:last-child{display:block}
+.panel.r .card:last-child .row{display:flex}
+.big{font-size:20px}
+.row{font-size:11.5px}
+button{width:auto;margin:0;padding:10px}
+#banner{font-size:16px;padding:6px 16px;top:10px;max-width:94%}
+#score{font-size:32px;top:52px;right:12px}
+#foot{display:none}
+#touchHint{display:block;position:absolute;bottom:0;left:0;right:0;background:#160a33;color:#ffd166;font-weight:700;font-size:11px;text-align:center;padding:6px}
+#codex{inset:12px;padding:14px}
+#codex h2{font-size:22px}
+.grid{grid-template-columns:repeat(3,1fr)}
+}
 </style></head><body>
 <div id="wrap">
 <aside class="panel">
@@ -50,6 +75,7 @@ button{background:#ffb340;border:0;border-radius:10px;padding:9px;width:100%;fon
 <div id="banner">VILLAGE LIT! +2,500</div><div id="score">18,450</div>
 <div id="codex"><h2>PILOT CODEX — 36 courier badges</h2><p>Every badge is earned in flight: rings threaded, villages lit, dawns beaten, landings greased.</p><div class="grid" id="codexGrid"></div></div>
 <div id="foot">24 ember rings · 12 villages · 6 biomes · 36 badges · 9 rival couriers · 4 dawn storms</div>
+<div id="touchHint">Touch: hold left / right to steer · top / bottom to climb &amp; descend · centre to boost</div>
 </main>
 <aside class="panel r">
 <div class="card"><b>Tonight's route</b><div id="missions"></div></div>
